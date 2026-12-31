@@ -1,0 +1,411 @@
+{
+  "schema": [
+    {
+      "label": "Scientist",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "uid",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "cn",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "cat",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "total",
+          "type": "INT32",
+          "optional": true
+        }
+      ],
+      "primary": "uid"
+    },
+    {
+      "label": "Paper",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "uid",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "yr",
+          "type": "INT32",
+          "optional": true
+        },
+        {
+          "name": "doi",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "journal",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "primary": "uid"
+    },
+    {
+      "label": "Institution",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "uid",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "primary": "uid"
+    },
+    {
+      "label": "Journal",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "uid",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "primary": "uid"
+    },
+    {
+      "label": "Prize",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "uid",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "yr",
+          "type": "INT32",
+          "optional": true
+        }
+      ],
+      "primary": "uid"
+    },
+    {
+      "label": "Discipline",
+      "type": "VERTEX",
+      "properties": [
+        {
+          "name": "uid",
+          "type": "STRING",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "primary": "uid"
+    },
+    {
+      "label": "WON",
+      "type": "EDGE",
+      "properties": [
+        {
+          "name": "motivation",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "url",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "constraints": [
+        [
+          "Scientist",
+          "Prize"
+        ]
+      ]
+    },
+    {
+      "label": "FIELD",
+      "type": "EDGE",
+      "properties": [],
+      "constraints": [
+        [
+          "Prize",
+          "Discipline"
+        ]
+      ]
+    },
+    {
+      "label": "AT_AWARD",
+      "type": "EDGE",
+      "properties": [
+        {
+          "name": "years",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "constraints": [
+        [
+          "Scientist",
+          "Institution"
+        ]
+      ]
+    },
+    {
+      "label": "RECORDED_AT",
+      "type": "EDGE",
+      "properties": [],
+      "constraints": [
+        [
+          "Scientist",
+          "Institution"
+        ]
+      ]
+    },
+    {
+      "label": "AUTHORED",
+      "type": "EDGE",
+      "properties": [
+        {
+          "name": "rows",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "marked",
+          "type": "STRING",
+          "optional": true
+        }
+      ],
+      "constraints": [
+        [
+          "Scientist",
+          "Paper"
+        ]
+      ]
+    },
+    {
+      "label": "PUBLISHED_IN",
+      "type": "EDGE",
+      "properties": [],
+      "constraints": [
+        [
+          "Paper",
+          "Journal"
+        ]
+      ]
+    },
+    {
+      "label": "COAUTHOR",
+      "type": "EDGE",
+      "properties": [
+        {
+          "name": "weight",
+          "type": "INT32",
+          "optional": true
+        }
+      ],
+      "constraints": [
+        [
+          "Scientist",
+          "Scientist"
+        ]
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "/atlas/import/Scientist.csv",
+      "format": "CSV",
+      "label": "Scientist",
+      "header": 0,
+      "columns": [
+        "uid",
+        "name",
+        "cn",
+        "cat",
+        "total"
+      ]
+    },
+    {
+      "path": "/atlas/import/Paper.csv",
+      "format": "CSV",
+      "label": "Paper",
+      "header": 0,
+      "columns": [
+        "uid",
+        "title",
+        "yr",
+        "doi",
+        "journal"
+      ]
+    },
+    {
+      "path": "/atlas/import/Institution.csv",
+      "format": "CSV",
+      "label": "Institution",
+      "header": 0,
+      "columns": [
+        "uid",
+        "name"
+      ]
+    },
+    {
+      "path": "/atlas/import/Journal.csv",
+      "format": "CSV",
+      "label": "Journal",
+      "header": 0,
+      "columns": [
+        "uid",
+        "name"
+      ]
+    },
+    {
+      "path": "/atlas/import/Prize.csv",
+      "format": "CSV",
+      "label": "Prize",
+      "header": 0,
+      "columns": [
+        "uid",
+        "name",
+        "yr"
+      ]
+    },
+    {
+      "path": "/atlas/import/Discipline.csv",
+      "format": "CSV",
+      "label": "Discipline",
+      "header": 0,
+      "columns": [
+        "uid",
+        "name"
+      ]
+    },
+    {
+      "path": "/atlas/import/WON.csv",
+      "format": "CSV",
+      "label": "WON",
+      "header": 0,
+      "SRC_ID": "Scientist",
+      "DST_ID": "Prize",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "motivation",
+        "url"
+      ]
+    },
+    {
+      "path": "/atlas/import/FIELD.csv",
+      "format": "CSV",
+      "label": "FIELD",
+      "header": 0,
+      "SRC_ID": "Prize",
+      "DST_ID": "Discipline",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "/atlas/import/AT_AWARD.csv",
+      "format": "CSV",
+      "label": "AT_AWARD",
+      "header": 0,
+      "SRC_ID": "Scientist",
+      "DST_ID": "Institution",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "years"
+      ]
+    },
+    {
+      "path": "/atlas/import/RECORDED_AT.csv",
+      "format": "CSV",
+      "label": "RECORDED_AT",
+      "header": 0,
+      "SRC_ID": "Scientist",
+      "DST_ID": "Institution",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "/atlas/import/AUTHORED.csv",
+      "format": "CSV",
+      "label": "AUTHORED",
+      "header": 0,
+      "SRC_ID": "Scientist",
+      "DST_ID": "Paper",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "rows",
+        "marked"
+      ]
+    },
+    {
+      "path": "/atlas/import/PUBLISHED_IN.csv",
+      "format": "CSV",
+      "label": "PUBLISHED_IN",
+      "header": 0,
+      "SRC_ID": "Paper",
+      "DST_ID": "Journal",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "/atlas/import/COAUTHOR.csv",
+      "format": "CSV",
+      "label": "COAUTHOR",
+      "header": 0,
+      "SRC_ID": "Scientist",
+      "DST_ID": "Scientist",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "weight"
+      ]
+    }
+  ]
+}
